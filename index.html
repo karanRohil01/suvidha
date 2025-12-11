@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suvidha Girls PG & Library | Premium Stay in Hisar</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* --- CSS Variables & Global Styles --- */
+        :root {
+            /* Richer color palette */
+            --primary: #ff5f2e; /* Vibrant Red-Orange */
+            --primary-dark: #e04a1c;
+            --secondary: #ffca28; /* Golden Yellow */
+            --dark-bg: #1a1a2e; /* Deep Blue/Black */
+            --light-bg: #f9fbfd;
+            --text-dark: #2c3e50;
+            --text-light: #6c757d;
+            --gradient-main: linear-gradient(135deg, var(--primary), #ffca28);
+            --gradient-hover: linear-gradient(135deg, #ffca28, var(--primary));
+            --shadow-soft: 0 10px 30px rgba(0,0,0,0.08);
+            --shadow-hover: 0 15px 40px rgba(255, 95, 46, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+            position: relative;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--light-bg);
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--gradient-main); border-radius: 5px; }
+
+        /* --- Utility Classes --- */
+        .text-gradient {
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            transition: all 0.5s ease;
+            padding: 18px 0;
+            background: rgba(26, 26, 46, 0.1) !important; /* Subtle start */
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            padding: 12px 0;
+            border-bottom: none;
+        }
+
+        .navbar-brand {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #fff !important;
+        }
+        .navbar.scrolled .navbar-brand { color: var(--text-dark) !important; }
+
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            font-weight: 500;
+            margin-left: 15px;
+            transition: 0.3s;
+            position: relative;
+        }
+        .navbar.scrolled .nav-link { color: var(--text-dark) !important; }
+
+        /* Nav link underline effect */
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 5px;
+            left: 0;
+            background-color: var(--secondary);
+            transition: width 0.3s ease-in-out;
+        }
+        .nav-link:hover::after { width: 100%; }
+        .nav-link:hover { color: var(--secondary) !important; }
+
+        .btn-nav-cta {
+            background: var(--gradient-main);
+            color: #fff !important;
+            border-radius: 50px;
+            padding: 8px 25px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(255, 95, 46, 0.3);
+            border: none;
+        }
+        .btn-nav-cta:hover::after { width: 0; /* Remove underline from button */ }
+        .btn-nav-cta:hover {
+            background: var(--gradient-hover);
+            transform: translateY(-3px);
+            color: #fff !important;
+        }
+
+        /* --- Hero Section with Slideshow Background --- */
+        .hero {
+            height: 100vh;
+            min-height: 600px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            overflow: hidden;
+            width: 100%;
+        }
+        
+        .hero-bg-slideshow {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+        }
+        
+        .hero-slide {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            transform: scale(1.1); /* Subtle zoom effect start */
+            animation: subtleZoom 20s infinite alternate;
+        }
+        
+        .hero-slide.active { opacity: 1; }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(26, 26, 46, 0.8));
+            z-index: -1;
+        }
+
+        .hero-content { 
+            z-index: 2; 
+            padding: 0 15px;
+            max-width: 100%;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 15px rgba(0,0,0,0.6);
+            min-height: 1.2em; /* Space for typewriter */
+        }
+        
+        /* Typewriter Cursor */
+        .typewriter-text::after {
+            content: '|';
+            animation: blink 0.7s infinite;
+        }
+
+        .hero p { font-size: 1.3rem; margin-bottom: 35px; font-weight: 300; }
+
+        .btn-main {
+            background: var(--gradient-main);
+            color: #fff;
+            padding: 14px 40px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: 0.4s;
+            box-shadow: 0 5px 20px rgba(255, 95, 46, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        /* Shine effect on button */
+        .btn-main::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.6s;
+        }
+        .btn-main:hover::before { left: 100%; }
+        .btn-main:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(255, 95, 46, 0.6);
+            color: #fff;
+        }
+
+        /* Wave Separator */
+        .wave-bottom {
+            position: absolute;
+            bottom: 0; 
+            left: 0; 
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            z-index: 1;
+        }
+        .wave-bottom svg {
+            position: relative;
+            display: block;
+            width: 100%;
+            height: 120px;
+            transform: rotateY(180deg);
+        }
+
+        /* --- Section Styles --- */
+        .section-padding { padding: 100px 0; }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+            position: relative;
+        }
+        .section-title h2 {
+            color: var(--text-dark);
+            font-size: 2.8rem;
+            font-weight: 800;
+            display: inline-block;
+        }
+        .section-title p { color: var(--text-light); margin-top: 15px; font-size: 1.1rem; }
+        /* Decorative underline */
+        .section-title::after {
+            content: ''; display: block; width: 60px; height: 4px;
+            background: var(--gradient-main);
+            margin: 20px auto 0; border-radius: 2px;
+        }
+
+        /* --- About Section --- */
+        .about-img-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+        .about-img-wrapper img {
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+            width: 100%;
+            height: auto;
+        }
+        /* Decorative blob behind image */
+        .about-img-wrapper::before {
+            content: ''; position: absolute;
+            top: -30px; left: -30px;
+            width: 100%; height: 100%;
+            background: var(--secondary);
+            opacity: 0.2; border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            z-index: -1; animation: blobMorph 8s infinite linear;
+        }
+
+        /* --- Facilities (Glassmorphism Cards) --- */
+        .facilities-section { background: #fff; position: relative; overflow: hidden; }
+        .facility-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 35px 25px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy transition */
+            border: 2px solid transparent;
+            height: 100%;
+        }
+
+        .facility-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-hover);
+            border-image: var(--gradient-main) 1;
+        }
+
+        .facility-icon {
+            width: 80px; height: 80px;
+            background: rgba(255, 95, 46, 0.1);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 25px;
+            color: var(--primary);
+            font-size: 2rem;
+            transition: 0.4s;
+            position: relative;
+            z-index: 1;
+        }
+        .facility-icon::after {
+            content: ''; position: absolute;
+            width: 100%; height: 100%;
+            background: var(--gradient-main);
+            border-radius: 50%; z-index: -1;
+            opacity: 0; transition: 0.4s;
+            transform: scale(0.5);
+        }
+        .facility-card:hover .facility-icon { color: #fff; }
+        .facility-card:hover .facility-icon::after { opacity: 1; transform: scale(1); }
+        .facility-card h5 { font-weight: 700; margin-bottom: 10px; }
+
+        /* --- Rooms Section --- */
+        .room-card {
+            border: none; border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: 0.4s; background: #fff;
+        }
+        .room-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-hover); }
+        .room-img-box { overflow: hidden; position: relative; height: 240px; }
+        .room-img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: 0.6s;
+        }
+        .room-card:hover .room-img { transform: scale(1.1); }
+        .room-badge {
+            position: absolute; top: 20px; right: 20px;
+            background: var(--secondary); color: #000;
+            padding: 6px 15px; border-radius: 30px;
+            font-weight: 700; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .room-card .card-body { padding: 30px; }
+        .room-card .list-unstyled li { margin-bottom: 10px; font-weight: 500; }
+
+        /* --- Library Section (Floating Elements) --- */
+        .library-section {
+            background: linear-gradient(rgba(26, 26, 46, 0.92), rgba(26, 26, 46, 0.92)),
+                        url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-attachment: fixed;
+            color: #fff; position: relative; overflow: hidden;
+        }
+        
+        /* Floating background icons */
+        .floating-icon {
+            position: absolute; color: rgba(255,255,255,0.08);
+            z-index: 1; pointer-events: none;
+        }
+        .fi-1 { top: 10%; left: 5%; font-size: 5rem; animation: float 6s ease-in-out infinite; }
+        .fi-2 { bottom: 15%; right: 10%; font-size: 4rem; animation: float 8s ease-in-out infinite reverse; }
+        .fi-3 { top: 20%; right: 15%; font-size: 3rem; animation: float 7s ease-in-out infinite 1s; }
+        
+        .library-content { position: relative; z-index: 2; }
+        .library-price-box {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--secondary);
+            display: inline-block; padding: 20px 40px;
+            border-radius: 50px; margin-top: 30px;
+            position: relative; overflow: hidden;
+        }
+        .library-price-amount {
+            font-size: 2.5rem; font-weight: 800; color: var(--secondary);
+            display: block; line-height: 1;
+        }
+        .lib-feature {
+            background: rgba(255,255,255,0.1); padding: 15px 20px;
+            border-radius: 10px; margin-bottom: 15px;
+            transition: 0.3s; display: flex; align-items: center;
+        }
+        .lib-feature:hover { background: rgba(255,255,255,0.2); transform: translateX(10px); }
+        .lib-feature i { color: var(--secondary); font-size: 1.2rem; margin-right: 15px; }
+
+        /* --- Gallery Section --- */
+        .gallery-item { overflow: hidden; border-radius: 15px; position: relative; cursor: pointer; }
+        .gallery-img {
+            width: 100%; height: 280px; object-fit: cover;
+            transition: 0.5s;
+        }
+        .gallery-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 95, 46, 0.6);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transition: 0.5s;
+        }
+        .gallery-overlay i { color: #fff; font-size: 2rem; transform: scale(0); transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .gallery-item:hover .gallery-img { transform: scale(1.1); }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-item:hover .gallery-overlay i { transform: scale(1); }
+
+        /* --- Contact Section --- */
+        .contact-section { background: #fff; position: relative; overflow: hidden; }
+        .contact-box-wrapper {
+            background: #fff; padding: 50px; border-radius: 30px;
+            box-shadow: var(--shadow-soft); height: 100%;
+        }
+        .contact-info-item {
+            display: flex; align-items: flex-start; margin-bottom: 30px;
+        }
+        .contact-icon-box {
+            width: 50px; height: 50px; background: rgba(255, 95, 46, 0.1);
+            color: var(--primary); border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; margin-right: 20px; flex-shrink: 0;
+        }
+        /* Animated Form Inputs */
+        .form-group-animated { position: relative; margin-bottom: 25px; }
+        .form-control-animated {
+            width: 100%; padding: 10px 0; font-size: 1rem; color: #333;
+            border: none; border-bottom: 2px solid #ddd; outline: none; background: transparent;
+            transition: 0.3s;
+        }
+        .form-label-animated {
+            position: absolute; top: 10px; left: 0; font-size: 1rem; color: #999;
+            pointer-events: none; transition: 0.3s;
+        }
+        .form-control-animated:focus ~ .form-label-animated,
+        .form-control-animated:not(:placeholder-shown) ~ .form-label-animated {
+            top: -20px; font-size: 0.85rem; color: var(--primary); font-weight: 600;
+        }
+        .form-control-animated:focus { border-bottom-color: var(--primary); }
+        .form-select-animated { border: none; border-bottom: 2px solid #ddd; border-radius: 0; padding: 10px 0; }
+
+        /* --- Footer --- */
+        footer { background: var(--dark-bg); color: #fff; padding: 60px 0 30px; position: relative; }
+        .footer-title { color: var(--secondary); font-weight: 700; margin-bottom: 25px; }
+        .social-btn {
+            width: 45px; height: 45px; background: rgba(255,255,255,0.1);
+            display: inline-flex; align-items: center; justify-content: center;
+            border-radius: 50%; margin: 0 5px; color: #fff; transition: 0.3s; text-decoration: none;
+        }
+        .social-btn:hover { background: var(--gradient-main); transform: translateY(-5px); }
+        .footer-bottom { margin-top: 40px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; font-size: 0.9rem; color: rgba(255,255,255,0.6); }
+
+        /* --- Floating Call Button --- */
+        .float-btn-container {
+            position: fixed; bottom: 30px; right: 30px; z-index: 1000;
+            display: flex; align-items: center;
+        }
+        .float-btn {
+            background: #25d366; color: #fff; width: 65px; height: 65px;
+            border-radius: 50%; text-align: center; font-size: 32px;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            display: flex; align-items: center; justify-content: center;
+            text-decoration: none; transition: 0.3s;
+            animation: pulse-green 2s infinite;
+        }
+        .float-btn:hover { transform: scale(1.1); }
+        .float-tooltip {
+            background: #fff; color: #333; padding: 8px 15px; border-radius: 20px;
+            margin-right: 15px; font-weight: 600; box-shadow: var(--shadow-soft);
+            opacity: 0; transition: 0.5s; transform: translateX(20px);
+        }
+        .float-btn-container:hover .float-tooltip { opacity: 1; transform: translateX(0); }
+
+        /* --- Animations Keyframes --- */
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+        @keyframes subtleZoom { from { transform: scale(1); } to { transform: scale(1.15); } }
+        @keyframes blobMorph {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            25% { border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%; }
+            50% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+            75% { border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%; }
+            100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+        }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* Mobile Responsiveness Tweaks */
+        @media (max-width: 768px) {
+            .hero {
+                min-height: 500px;
+                height: auto;
+                padding: 120px 0 80px;
+            }
+            
+            .hero h1 { 
+                font-size: 2rem; 
+                line-height: 1.3;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn-main {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+            
+            .section-padding {
+                padding: 60px 0;
+            }
+            
+            .section-title {
+                margin-bottom: 40px;
+            }
+            
+            .section-title h2 { 
+                font-size: 1.8rem; 
+            }
+            
+            .section-title p {
+                font-size: 1rem;
+            }
+            
+            .navbar { 
+                background: #fff !important; 
+                padding: 10px 0; 
+            }
+            
+            .navbar-brand { 
+                font-size: 1.3rem;
+            }
+            
+            .navbar-brand, .nav-link { 
+                color: var(--text-dark) !important; 
+            }
+            
+            .navbar-toggler { 
+                border: none; 
+                padding: 0; 
+            }
+            
+            .navbar-toggler:focus { 
+                box-shadow: none; 
+            }
+            
+            .float-tooltip { 
+                display: none; 
+            }
+            
+            .float-btn-container {
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .float-btn {
+                width: 55px;
+                height: 55px;
+                font-size: 26px;
+            }
+            
+            .about-img-wrapper {
+                padding-left: 0 !important;
+                padding-top: 0 !important;
+            }
+            
+            .about-img-wrapper::before {
+                top: -15px;
+                left: -15px;
+            }
+            
+            .ps-lg-5 {
+                padding-left: 0 !important;
+            }
+            
+            .facility-card {
+                padding: 25px 15px;
+            }
+            
+            .facility-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+                margin-bottom: 15px;
+            }
+            
+            .facility-card h5 {
+                font-size: 1rem;
+            }
+            
+            .library-price-amount {
+                font-size: 2rem;
+            }
+            
+            .library-section {
+                background-attachment: scroll;
+            }
+            
+            .floating-icon {
+                display: none;
+            }
+            
+            .contact-box-wrapper {
+                padding: 30px 20px;
+            }
+            
+            .contact-info-item {
+                margin-bottom: 25px;
+            }
+            
+            .gallery-img {
+                height: 220px;
+            }
+            
+            .wave-bottom svg {
+                height: 60px;
+            }
+            
+            .d-flex.gap-3 {
+                flex-direction: column;
+                gap: 15px !important;
+            }
+            
+            .d-flex.gap-3 a {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.5rem;
+            }
+            
+            .room-card .card-body {
+                padding: 20px;
+            }
+            
+            .library-price-box {
+                padding: 15px 25px;
+            }
+            
+            .library-price-amount {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target=".navbar" data-bs-offset="80">
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                Suvidha<span class="text-gradient">GirlsPG</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="fas fa-bars text-gradient fs-2"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#facilities">Facilities</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#library">Library</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+                    <li class="nav-item ms-lg-3"><a class="nav-link btn-nav-cta" href="#contact">Book Now</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-bg-slideshow">
+            <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1555854877-bab0e564b8d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
+        </div>
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-content">
+            <div data-aos="fade-up" data-aos-duration="1200">
+                <h5 class="text-warning mb-3 fw-bold ls-2">PREMIUM GIRLS ACCOMMODATION IN HISAR</h5>
+                <h1><span class="typewriter-text"></span></h1>
+                <p>A Safe, Comfortable & Homely Environment near Jat College.</p>
+                <div class="d-flex justify-content-center gap-3 mt-5">
+                    <a href="#contact" class="btn btn-main">Reserve Your Room</a>
+                    <a href="#library" class="btn btn-outline-light rounded-pill px-4 py-3 fw-bold" style="border-width: 2px;">Explore Library</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="wave-bottom">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" fill="#f9fbfd"></path>
+            </svg>
+        </div>
+    </header>
+
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right" data-aos-delay="200">
+                    <div class="about-img-wrapper ps-4 pt-4">
+                        <img src="https://images.unsplash.com/photo-1554995207-c18c203602cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="img-fluid" alt="About Suvidha PG">
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="400">
+                    <div class="ps-lg-5">
+                        <h5 class="text-gradient fw-bold mb-3">ABOUT US</h5>
+                        <h2 class="mb-4 fw-bold display-6">More Than Just A PG, <br>It's Your Second Home.</h2>
+                        <p class="lead text-muted">Located centrally near Krishna Nagar Colony, we offer a blend of luxury, safety, and a studious environment.</p>
+                        <p class="text-muted mb-4">We understand student life. That's why we provide nutritious home-cooked meals, iron-clad security, and a supportive community so you can focus entirely on your goals.</p>
+                        
+                        <div class="row mt-4 g-3">
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-shield-alt text-gradient fs-3 me-3"></i>
+                                    <h6 class="mb-0 fw-bold">Top-Tier Security</h6>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-heart text-gradient fs-3 me-3"></i>
+                                    <h6 class="mb-0 fw-bold">Homely Vibe</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="facilities" class="section-padding facilities-section">
+        <div class="container position-relative z-2">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Premium Amenities</h2>
+                <p>Designed for comfort, convenience, and productivity.</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-6 col-lg-3" data-aos="zoom-in-up" data-aos-delay="100">
+                    <div class="facility-card">
+                        <div class="facility-icon"><i class="fas fa-utensils"></i></div>
+                        <h5>Delicious Meals</h5>
+                        <p class="small text-muted mb-0">3 Times Healthy & Hygienic Food</p>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3" data-aos="zoom-in-up" data-aos-delay="200">
+                    <div class="facility-card">
+                        <div class="facility-icon"><i class="fas fa-wifi"></i></div>
+                        <h5>Superfast WiFi</h5>
+                        <p class="small text-muted mb-0">Unlimited High-Speed Internet</p>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3" data-aos="zoom-in-up" data-aos-delay="300">
+                    <div class="facility-card">
+                        <div class="facility-icon"><i class="fas fa-video"></i></div>
+                        <h5>24/7 CCTV</h5>
+                        <p class="small text-muted mb-0">Round-the-clock Surveillance</p>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3" data-aos="zoom-in-up" data-aos-delay="400">
+                    <div class="facility-card">
+                        <div class="facility-icon"><i class="fas fa-bolt"></i></div>
+                        <h5>Power Backup</h5>
+                        <p class="small text-muted mb-0">Uninterrupted Electricity Supply</p>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3" data-aos="zoom-in-up" data-aos-delay="500">
+                    <div class="facility-card">
+                        <div class="facility-icon"><i class="fas fa-hand-holding-droplet"></i></div>
+                        <h5>RO + UV Water</h5>
+                        <p class="small text-muted mb-0">Safe Chilled Drinking Water</p>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3" data-aos="zoom-in-up" data-aos-delay="600">
+                    <div class="facility-card">
+                        <div class="facility-icon"><i class="fas fa-tshirt"></i></div>
+                        <h5>Laundry Service</h5>
+                        <p class="small text-muted mb-0">Washing & Ironing Facility</p>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3" data-aos="zoom-in-up" data-aos-delay="700">
+                    <div class="facility-card">
+                        <div class="facility-icon"><i class="fas fa-key"></i></div>
+                        <h5>Personal Locker</h5>
+                        <p class="small text-muted mb-0">Secure Storage for Valuables</p>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3" data-aos="zoom-in-up" data-aos-delay="800">
+                    <div class="facility-card">
+                        <div class="facility-icon"><i class="fas fa-user-nurse"></i></div>
+                        <h5>Warden on Duty</h5>
+                        <p class="small text-muted mb-0">Caring & Strict Supervision</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="position: absolute; top:0; left:0; width:100%; height:100%; opacity: 0.03; background-image: radial-gradient(#ff5f2e 1px, transparent 1px); background-size: 20px 20px;"></div>
+    </section>
+
+    <section id="rooms" class="section-padding bg-white">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Living Spaces</h2>
+                <p>Choose the perfect room configuration for your needs.</p>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-5 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card room-card h-100">
+                        <div class="room-img-box">
+                            <div class="room-badge"><i class="fas fa-star me-1"></i> Most Popular</div>
+                            <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top room-img" alt="AC Room">
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title fw-bold mb-3">Premium AC Room</h3>
+                            <p class="text-muted mb-4">Experience ultimate comfort with climate control and modern furnishings.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check-circle text-gradient me-2"></i> Air Conditioner Installed</li>
+                                <li><i class="fas fa-check-circle text-gradient me-2"></i> Attached Modern Washroom</li>
+                                <li><i class="fas fa-check-circle text-gradient me-2"></i> Spacious Box Bed & Mattress</li>
+                                <li><i class="fas fa-check-circle text-gradient me-2"></i> Individual Study Desk</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card room-card h-100">
+                        <div class="room-img-box">
+                             <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top room-img" alt="Non-AC Room">
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title fw-bold mb-3">Standard Non-AC</h3>
+                            <p class="text-muted mb-4">Airy, well-ventilated rooms offering all essential amenities on a budget.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check-circle text-gradient me-2"></i> Provision for Air Cooler</li>
+                                <li><i class="fas fa-check-circle text-gradient me-2"></i> Attached/Common Washroom</li>
+                                <li><i class="fas fa-check-circle text-gradient me-2"></i> Comfortable Bedding</li>
+                                <li><i class="fas fa-check-circle text-gradient me-2"></i> Individual Study Desk</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="library" class="library-section section-padding">
+        <i class="fas fa-book-open floating-icon fi-1"></i>
+        <i class="fas fa-lightbulb floating-icon fi-2"></i>
+        <i class="fas fa-graduation-cap floating-icon fi-3"></i>
+
+        <div class="container text-center library-content">
+            <h5 class="text-warning fw-bold ls-2 mb-3" data-aos="fade-down">DEDICATED STUDY ZONE</h5>
+            <h2 class="display-4 fw-bold mb-4 text-white" data-aos="zoom-in">The Ultimate Focus Space</h2>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-9" data-aos="fade-up" data-aos-delay="200">
+                    <p class="lead text-white-50 mb-5">Achieve your academic goals in our peaceful, fully equipped library designed for serious aspirants.</p>
+                    
+                    <div class="row text-start justify-content-center g-3 mb-5">
+                        <div class="col-md-5">
+                            <div class="lib-feature"><i class="fas fa-snowflake"></i> <div><h6 class="mb-0 text-white">Fully Air-Conditioned</h6></div></div>
+                            <div class="lib-feature"><i class="fas fa-chair"></i> <div><h6 class="mb-0 text-white">Ergonomic Seating</h6></div></div>
+                            <div class="lib-feature"><i class="fas fa-newspaper"></i> <div><h6 class="mb-0 text-white">Daily Newspapers & Mags</h6></div></div>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="lib-feature"><i class="fas fa-wifi"></i> <div><h6 class="mb-0 text-white">High-Speed 5G WiFi</h6></div></div>
+                            <div class="lib-feature"><i class="fas fa-battery-full"></i> <div><h6 class="mb-0 text-white">24x7 Power Backup</h6></div></div>
+                            <div class="lib-feature"><i class="fas fa-om"></i> <div><h6 class="mb-0 text-white">Pin-drop Silence Zone</h6></div></div>
+                        </div>
+                    </div>
+                    
+                    <div class="library-price-box" data-aos="flip-up" data-aos-delay="400">
+                        <span class="text-white-50 d-block mb-1">Membership Starting At</span>
+                        <span class="library-price-amount">₹500 <small class="fs-6 text-white">/ Month</small></span>
+                        <div style="position: absolute; top:-50%; left:-50%; width:200%; height:200%; background: radial-gradient(rgba(255,202,40,0.3), transparent 60%); animation: rotate 10s linear infinite;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="section-padding bg-white">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Visual Tour</h2>
+                <p>Take a sneak peek into life at Suvidha.</p>
+            </div>
+            <div class="row g-3">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="gallery-item">
+                        <img src="https://alexandro.in/image/delhi/covie-east-of-kailash-52/1.jpg" class="gallery-img" alt="Cozy Room">
+                        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="gallery-img" alt="Modern Lobby">
+                         <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="gallery-item">
+                        <img src="https://images.jdmagicbox.com/v2/comp/bangalore/g5/080pxx80.xx80.240210021031.z1g5/catalogue/zolo-marquis-pg-in-sarjapur-doddakannelli-bangalore-hostels-e8xtvwv6a9.jpg" class="gallery-img" alt="Dining Area">
+                         <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="gallery-item">
+                        <img src="https://etimg.etb2bimg.com/photo/101567744.cms" class="gallery-img" alt="Library Interior">
+                         <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                    </div>
+                </div>
+                 <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                    <div class="gallery-item">
+                        <img src="https://asset-cdn.stanzaliving.com/stanza-living/image/upload/f_auto,q_auto,w_600/e_improve/e_sharpen:10/e_saturation:10/f_auto,q_auto/v1659953875/Website/CMS-Uploads/tjaiiqhbv45w8skqbg70.jpg" class="gallery-img" alt="Clean Washroom">
+                         <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                    </div>
+                </div>
+                 <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+                    <div class="gallery-item">
+                        <img src="https://content.jdmagicbox.com/v2/comp/hyderabad/u6/040pxx40.xx40.181113131734.n2u6/catalogue/s-v-pg-for-men-tar-bund-hyderabad-paying-guest-accommodations-so7esaezq2.jpg" class="gallery-img" alt="Secure Building">
+                         <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding contact-section">
+        <div style="position: absolute; top: 0; left: 0; width: 100%; overflow: hidden; line-height: 0; transform: rotate(180deg);">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none" style="position: relative; display: block; width: 100%; height: 60px;">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="#ffffff"></path>
+            </svg>
+        </div>
+
+        <div class="container pt-5">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Get In Touch</h2>
+                <p>Have questions? We're here to help you settle in.</p>
+            </div>
+            <div class="row g-5">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <div class="contact-box-wrapper">
+                        <h3 class="fw-bold mb-4">Contact Info</h3>
+                        
+                        <div class="contact-info-item">
+                            <div class="contact-icon-box"><i class="fas fa-map-marked-alt"></i></div>
+                            <div>
+                                <h5 class="fw-bold mb-1">Our Location</h5>
+                                <p class="text-muted mb-0">Near Jat College / Krishna Nagar Colony, Hisar, Haryana</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-icon-box"><i class="fas fa-headset"></i></div>
+                            <div>
+                                <h5 class="fw-bold mb-1">Call Us Directly</h5>
+                                <p class="text-muted mb-0">
+                                    <a href="tel:7404512095" class="text-decoration-none text-muted fw-bold">7404512095</a> <br>
+                                    <a href="tel:7206963206" class="text-decoration-none text-muted fw-bold">7206963206</a>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-icon-box"><i class="fas fa-clock"></i></div>
+                            <div>
+                                <h5 class="fw-bold mb-1">Visiting Hours</h5>
+                                <p class="text-muted mb-0">Monday - Sunday<br>9:00 AM - 7:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-7" data-aos="fade-left" data-aos-delay="200">
+                     <div class="contact-box-wrapper">
+                        <h3 class="fw-bold mb-4">Send an Inquiry</h3>
+                        <form id="inquiryForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group-animated">
+                                        <input type="text" class="form-control-animated" id="name" placeholder=" " required>
+                                        <label for="name" class="form-label-animated">Your Name</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                     <div class="form-group-animated">
+                                        <input type="tel" class="form-control-animated" id="phone" placeholder=" " required>
+                                        <label for="phone" class="form-label-animated">Mobile Number</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group-animated mt-3">
+                                <select class="form-control-animated form-select-animated" required>
+                                    <option value="" selected disabled>Interested In...</option>
+                                    <option>PG Accommodation</option>
+                                    <option>Library Membership</option>
+                                    <option>Both</option>
+                                </select>
+                            </div>
+                            <div class="form-group-animated mt-4">
+                                <textarea class="form-control-animated" id="message" rows="3" placeholder=" "></textarea>
+                                <label for="message" class="form-label-animated">Message / Specific Requirements</label>
+                            </div>
+                            <button type="submit" class="btn btn-main w-100 mt-3">Submit Inquiry Now <i class="fas fa-paper-plane ms-2"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+             <div class="row justify-content-between text-center text-md-start">
+                <div class="col-md-4 mb-4">
+                    <h3 class="footer-title">Suvidha<span class="text-warning">GirlsPG</span></h3>
+                    <p class="text-white-50">Providing safe, homely, and premium accommodation for students in Hisar since [Year].</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-white mb-3 fw-bold">Quick Links</h5>
+                    <ul class="list-unstyled text-white-50">
+                        <li><a href="#facilities" class="text-reset text-decoration-none hover-secondary">Amenities</a></li>
+                        <li><a href="#rooms" class="text-reset text-decoration-none hover-secondary">Room Types</a></li>
+                        <li><a href="#library" class="text-reset text-decoration-none hover-secondary">Library Rules</a></li>
+                        <li><a href="#contact" class="text-reset text-decoration-none hover-secondary">Location Map</a></li>
+                    </ul>
+                </div>
+                 <div class="col-md-3 mb-4">
+                     <h5 class="text-white mb-3 fw-bold">Connect With Us</h5>
+                     <div class="d-flex justify-content-center justify-content-md-start">
+                         <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                         <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                         <a href="https://wa.me/917404512095" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+                     </div>
+                 </div>
+             </div>
+             
+            <div class="footer-bottom text-center">
+                <p class="mb-0">&copy; 2023 Suvidha Girls PG & Library. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="float-btn-container">
+        <div class="float-tooltip">Call Us Now!</div>
+        <a href="tel:7404512095" class="float-btn">
+            <i class="fas fa-phone-alt"></i>
+        </a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // --- Initialize AOS (Animate On Scroll) with refined settings ---
+        AOS.init({
+            duration: 1000,
+            easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+            once: true, // Animations happen only once per scroll
+            mirror: false,
+            offset: 120,
+            mobile: true // Enable on mobile
+        });
+
+        // --- Navbar Scroll Effect ---
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // --- Hero Background Slideshow Logic ---
+        const slides = document.querySelectorAll('.hero-slide');
+        let currentSlide = 0;
+        const slideInterval = 5000; // Change slide every 5 seconds
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        setInterval(nextSlide, slideInterval);
+
+        // --- Typewriter Effect for Hero Title ---
+        const text = "Welcome to Suvidha Girls PG & Library";
+        const typewriterElement = document.querySelector('.typewriter-text');
+        let index = 0;
+
+        function typeWriter() {
+            if (index < text.length) {
+                typewriterElement.innerHTML += text.charAt(index);
+                index++;
+                setTimeout(typeWriter, 75); // Typing speed
+            }
+        }
+        // Start typing slightly after page load
+        setTimeout(typeWriter, 500);
+
+        // --- Form Submit Demo ---
+        document.getElementById('inquiryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            
+            setTimeout(() => {
+                 alert('Thank you! Your inquiry has been sent successfully. We will contact you shortly.');
+                 btn.innerHTML = '<i class="fas fa-check-circle"></i> Sent Successfully!';
+                 btn.classList.remove('btn-main');
+                 btn.classList.add('btn-success');
+                 this.reset();
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
